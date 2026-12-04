@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <linearGradient id="bgSlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d281f"/>
+      <stop offset="100%" stop-color="#121a14"/>
+    </linearGradient>
+    <linearGradient id="zucchini" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e8f3d"/>
+      <stop offset="100%" stop-color="#1d491a"/>
+    </linearGradient>
+    <radialGradient id="pepperY" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="65%" stop-color="#f59f00"/>
+      <stop offset="100%" stop-color="#b86b00"/>
+    </radialGradient>
+    <radialGradient id="potato" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ebd4aa"/>
+      <stop offset="70%" stop-color="#c9a56e"/>
+      <stop offset="100%" stop-color="#8c6a3e"/>
+    </radialGradient>
+    <radialGradient id="tomato" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="65%" stop-color="#d63031"/>
+      <stop offset="100%" stop-color="#7f1313"/>
+    </radialGradient>
+    <filter id="pShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#bgSlate)"/>
+  <!-- Zucchini -->
+  <g filter="url(#pShadow)">
+    <path d="M30 85 C75 115 120 155 160 205 C175 224 148 250 124 232 C85 202 45 162 12 122 Z" fill="url(#zucchini)"/>
+    <path d="M128 20 C165 65 202 120 226 172 C238 198 204 218 186 196 C152 152 120 100 94 44 Z" fill="url(#zucchini)"/>
+  </g>
+  <!-- Yellow bell pepper -->
+  <g filter="url(#pShadow)">
+    <path d="M248 22 C220 22 204 48 208 82 C212 118 236 144 274 144 C312 144 338 118 342 82 C346 48 324 20 296 24 C282 26 264 26 248 22 Z" fill="url(#pepperY)"/>
+    <ellipse cx="250" cy="60" rx="14" ry="24" fill="#fff" opacity="0.2"/>
+  </g>
+  <!-- Potatoes -->
+  <g filter="url(#pShadow)">
+    <ellipse cx="255" cy="212" rx="64" ry="48" transform="rotate(-18 255 212)" fill="url(#potato)"/>
+    <ellipse cx="362" cy="184" rx="54" ry="40" transform="rotate(15 362 184)" fill="url(#potato)"/>
+  </g>
+  <!-- Red tomato -->
+  <g filter="url(#pShadow)">
+    <circle cx="192" cy="264" r="38" fill="url(#tomato)"/>
+    <path d="M188 238 L194 228 L200 238 L210 234 L201 244 L184 244 Z" fill="#2f6b24"/>
+  </g>
+  <!-- Carrot slice accent -->
+  <g filter="url(#pShadow)">
+    <path d="M85 268 L210 298 L204 318 L72 292 Z" fill="#f06529"/>
+  </g>
+</svg>

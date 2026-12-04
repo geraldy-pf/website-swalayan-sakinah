@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="meatBase" cx="44%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#f9ded5"/>
+      <stop offset="55%" stop-color="#eabcb0"/>
+      <stop offset="100%" stop-color="#cfa094"/>
+    </radialGradient>
+    <radialGradient id="meatHighlight" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#fdece6"/>
+      <stop offset="70%" stop-color="#f2cbc0"/>
+      <stop offset="100%" stop-color="#dcaaa0"/>
+    </radialGradient>
+    <filter id="chShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1e2a30" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#eef2f3"/>
+  <ellipse cx="202" cy="222" rx="115" ry="18" fill="#182529" opacity="0.1"/>
+  <g filter="url(#chShadow)">
+    <!-- Main body -->
+    <path d="M105 140 C98 106 125 84 168 88 C202 91 232 96 262 110 C295 126 306 164 282 192 C258 218 205 220 156 210 C118 202 108 168 105 140 Z" fill="url(#meatBase)"/>
+    <!-- Wing -->
+    <path d="M126 112 C110 120 105 142 122 154 C140 166 172 156 176 138 C179 120 152 102 126 112 Z" fill="url(#meatHighlight)"/>
+    <!-- Drumstick / leg -->
+    <path d="M214 148 C236 136 274 144 284 166 C294 188 272 212 246 208 C228 206 218 192 204 192 C192 192 184 198 178 190 C172 182 188 162 214 148 Z" fill="url(#meatHighlight)"/>
+    <!-- Leg bone tip -->
+    <path d="M276 172 C292 174 304 180 302 188 C300 196 286 196 274 192 Z" fill="#f7ece8"/>
+    <!-- Subtle skin sheen -->
+    <ellipse cx="182" cy="118" rx="42" ry="16" fill="#ffffff" opacity="0.22"/>
+    <ellipse cx="242" cy="166" rx="22" ry="11" transform="rotate(14 242 166)" fill="#ffffff" opacity="0.2"/>
+  </g>
+</svg>

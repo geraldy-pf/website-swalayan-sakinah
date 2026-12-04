@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="honeyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c97d10"/>
+      <stop offset="35%" stop-color="#f2aa29"/>
+      <stop offset="70%" stop-color="#df8c16"/>
+      <stop offset="100%" stop-color="#9e5e07"/>
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f2321"/>
+      <stop offset="40%" stop-color="#3c423f"/>
+      <stop offset="100%" stop-color="#181b19"/>
+    </linearGradient>
+    <filter id="hShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1d221c" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#f3f2ee"/>
+  <ellipse cx="200" cy="248" rx="58" ry="11" fill="#000" opacity="0.12"/>
+  <g filter="url(#hShadow)">
+    <!-- Jar body -->
+    <rect x="144" y="84" width="112" height="158" rx="18" fill="#f9f7ef" stroke="#dad5c5" stroke-width="2"/>
+    <!-- Honey inside -->
+    <rect x="148" y="92" width="104" height="146" rx="14" fill="url(#honeyGrad)"/>
+    <!-- Label -->
+    <rect x="150" y="130" width="100" height="72" rx="4" fill="#1e2220"/>
+    <rect x="158" y="138" width="84" height="56" rx="2" fill="#292e2b" stroke="#d4af37" stroke-width="1"/>
+    <circle cx="200" cy="160" r="14" fill="#f2c94c"/>
+    <path d="M194 160 L200 152 L206 160 L200 168 Z" fill="#1e2220"/>
+    <rect x="172" y="180" width="56" height="4" rx="2" fill="#e5d7a8" opacity="0.7"/>
+    <!-- Glass shine -->
+    <rect x="155" y="96" width="12" height="136" rx="6" fill="#fff" opacity="0.28"/>
+    <!-- Lid -->
+    <rect x="154" y="60" width="92" height="26" rx="6" fill="url(#lidGrad)"/>
+    <rect x="152" y="80" width="96" height="6" rx="2" fill="#151816"/>
+  </g>
+</svg>

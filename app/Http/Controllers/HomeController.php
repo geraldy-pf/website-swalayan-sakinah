@@ -1,0 +1,261 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    /**
+     * Render the Swalayan Sakinah user homepage UI.
+     */
+    public function index(): View
+    {
+        $quickActions = [
+            [
+                'icon' => 'basket',
+                'title' => 'Semua Produk',
+                'subtitle' => 'Lengkap kebutuhan harian',
+                'href' => '#produk',
+            ],
+            [
+                'icon' => 'grid',
+                'title' => 'Kategori Belanja',
+                'subtitle' => 'Cari sesuai kebutuhan',
+                'href' => '#kategori',
+            ],
+            [
+                'icon' => 'percent',
+                'title' => 'Promo Hari Ini',
+                'subtitle' => 'Inspirasi belanja hemat',
+                'href' => '#promo',
+            ],
+            [
+                'icon' => 'phone',
+                'title' => 'Hubungi Toko',
+                'subtitle' => 'Kami siap membantu',
+                'href' => '#kontak',
+            ],
+        ];
+
+        $categories = [
+            [
+                'slug' => 'sembako',
+                'title' => 'Sembako & Kebutuhan Dapur',
+                'subtitle' => 'Beras, minyak, gula & bumbu',
+                'icon' => 'basket',
+                'image' => 'images/prod-rice.jpg',
+                'bg' => '#f5f2eb',
+                'filter' => 'sembako',
+            ],
+            [
+                'slug' => 'buah-sayur',
+                'title' => 'Buah & Sayuran',
+                'subtitle' => 'Segar untuk setiap hari',
+                'icon' => 'leaf',
+                'image' => 'images/cat-produce.svg',
+                'bg' => '#1e2c1e',
+                'filter' => 'buah-sayur',
+            ],
+            [
+                'slug' => 'frozen-food',
+                'title' => 'Frozen Food',
+                'subtitle' => 'Praktis, lezat & siap masak',
+                'icon' => 'cube',
+                'image' => 'images/prod-chicken.svg',
+                'bg' => '#ebf0f2',
+                'filter' => 'frozen-food',
+            ],
+            [
+                'slug' => 'susu',
+                'title' => 'Susu & Produk Olahan',
+                'subtitle' => 'Pilihan bergizi untuk keluarga',
+                'icon' => 'milk',
+                'image' => 'images/prod-milk.jpg',
+                'bg' => '#f2efe7',
+                'filter' => 'susu',
+            ],
+            [
+                'slug' => 'ibu-bayi',
+                'title' => 'Ibu, Bayi & Anak',
+                'subtitle' => 'Kebutuhan si kecil & keluarga',
+                'icon' => 'heart',
+                'image' => 'images/prod-honey.svg',
+                'bg' => '#f3f2ee',
+                'filter' => 'semua',
+            ],
+            [
+                'slug' => 'perawatan-diri',
+                'title' => 'Perawatan Diri',
+                'subtitle' => 'Rawat diri, lebih percaya diri',
+                'icon' => 'heart',
+                'image' => 'images/prod-tissue.jpg',
+                'bg' => '#eef1e4',
+                'filter' => 'semua',
+            ],
+            [
+                'slug' => 'perlengkapan-rumah',
+                'title' => 'Perlengkapan Rumah',
+                'subtitle' => 'Rumah bersih, keluarga nyaman',
+                'icon' => 'home',
+                'image' => 'images/store-aisle.jpg',
+                'bg' => '#ebeae6',
+                'filter' => 'semua',
+            ],
+            [
+                'slug' => 'makanan-camilan',
+                'title' => 'Makanan & Camilan',
+                'subtitle' => 'Teman santai & berbagi',
+                'icon' => 'basket',
+                'image' => 'images/healthy-bowl.jpg',
+                'bg' => '#2b2c27',
+                'filter' => 'semua',
+            ],
+        ];
+
+        $products = [
+            [
+                'id' => 1,
+                'name' => 'Beras Premium',
+                'meta' => 'Pilihan Keluarga · 5 kg',
+                'category' => 'sembako',
+                'category_label' => 'Sembako',
+                'price' => 67900,
+                'original_price' => 74900,
+                'discount_badge' => 'Hemat 9%',
+                'badge_tone' => 'amber',
+                'is_promo' => true,
+                'image' => 'images/prod-rice.jpg',
+            ],
+            [
+                'id' => 2,
+                'name' => 'Minyak Goreng',
+                'meta' => 'Dapur Sakinah · 1 liter',
+                'category' => 'sembako',
+                'category_label' => 'Sembako',
+                'price' => 18900,
+                'original_price' => 21900,
+                'discount_badge' => 'Hemat 14%',
+                'badge_tone' => 'orange',
+                'is_promo' => true,
+                'image' => 'images/prod-oil.jpg',
+            ],
+            [
+                'id' => 3,
+                'name' => 'Susu UHT Full Cream',
+                'meta' => 'Daily Milk · 1 liter',
+                'category' => 'susu',
+                'category_label' => 'Susu',
+                'price' => 19500,
+                'original_price' => 21900,
+                'discount_badge' => 'Hemat 11%',
+                'badge_tone' => 'amber',
+                'is_promo' => true,
+                'image' => 'images/prod-milk.jpg',
+            ],
+            [
+                'id' => 4,
+                'name' => 'Telur Ayam Pilihan',
+                'meta' => 'Segar Lokal · 6 butir',
+                'category' => 'sembako',
+                'category_label' => 'Sembako',
+                'price' => 18000,
+                'original_price' => null,
+                'discount_badge' => null,
+                'badge_tone' => null,
+                'is_promo' => false,
+                'image' => 'images/prod-eggs.jpg',
+            ],
+            [
+                'id' => 5,
+                'name' => 'Apel Merah Segar',
+                'meta' => 'Kebun Pilihan · 1 kg',
+                'category' => 'buah-sayur',
+                'category_label' => 'Buah & Sayuran',
+                'price' => 32900,
+                'original_price' => 38000,
+                'discount_badge' => 'Hemat 13%',
+                'badge_tone' => 'amber',
+                'is_promo' => true,
+                'image' => 'images/prod-apples.svg',
+            ],
+            [
+                'id' => 6,
+                'name' => 'Daging Ayam Potong',
+                'meta' => 'Segar Lokal · 500 gram',
+                'category' => 'frozen-food',
+                'category_label' => 'Frozen Food',
+                'price' => 32500,
+                'original_price' => null,
+                'discount_badge' => null,
+                'badge_tone' => null,
+                'is_promo' => false,
+                'image' => 'images/prod-chicken.svg',
+            ],
+            [
+                'id' => 7,
+                'name' => 'Sari Buah Jeruk',
+                'meta' => 'Daily Fresh · 1 liter',
+                'category' => 'susu',
+                'category_label' => 'Minuman & Olahan',
+                'price' => 21900,
+                'original_price' => 24900,
+                'discount_badge' => 'Hemat 12%',
+                'badge_tone' => 'amber',
+                'is_promo' => true,
+                'image' => 'images/prod-juice.svg',
+            ],
+            [
+                'id' => 8,
+                'name' => 'Tisu Wajah Lembut',
+                'meta' => 'Rumah Nyaman · 200 lembar',
+                'category' => 'perawatan',
+                'category_label' => 'Perawatan Diri',
+                'price' => 14500,
+                'original_price' => null,
+                'discount_badge' => null,
+                'badge_tone' => null,
+                'is_promo' => false,
+                'image' => 'images/prod-tissue.jpg',
+            ],
+        ];
+
+        $promos = [
+            [
+                'tag' => 'PROMO MINGGUAN',
+                'headline' => 'KEBUTUHAN DAPUR, HARGA BERSAHABAT.',
+                'pill' => 'Hemat s/d 15%',
+                'theme' => 'yellow',
+                'image' => 'images/prod-rice.jpg',
+                'meta' => 'Promo Mingguan · DATA CONTOH',
+                'title' => 'Promo Mingguan: Dapur Hemat',
+                'description' => 'Lengkapi kebutuhan dapur, lebih hemat untuk keluarga.',
+                'period' => '1 Des 2026 – 11 Des 2026',
+            ],
+            [
+                'tag' => 'PROMO JSM',
+                'headline' => 'SEGARNYA AKHIR PEKAN!',
+                'pill' => 'Hemat s/d 20%',
+                'theme' => 'green',
+                'image' => 'images/hero-produce.jpg',
+                'meta' => 'Promo JSM · DATA CONTOH',
+                'title' => 'Jumat–Minggu, Belanja Lebih Seru',
+                'description' => 'Pilihan segar & kebutuhan keluarga dalam satu tempat.',
+                'period' => '3 Des 2026 – 7 Des 2026',
+            ],
+            [
+                'tag' => 'PAKET HEMAT',
+                'headline' => 'BELANJA HEMAT, KELUARGA HANGAT.',
+                'pill' => 'Hemat Rp 10.000',
+                'theme' => 'peach',
+                'image' => 'images/prod-oil.jpg',
+                'meta' => 'Paket Hemat · DATA CONTOH',
+                'title' => 'Paket Hemat Kebutuhan Keluarga',
+                'description' => 'Pilihan kebutuhan harian untuk keluarga tersayang.',
+                'period' => '2 Des 2026 – 16 Des 2026',
+            ],
+        ];
+
+        return view('home', compact('quickActions', 'categories', 'products', 'promos'));
+    }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="juiceGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2a918"/>
+      <stop offset="35%" stop-color="#ffd23f"/>
+      <stop offset="70%" stop-color="#f7b727"/>
+      <stop offset="100%" stop-color="#d88c0c"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="85%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="capGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d5c33"/>
+      <stop offset="50%" stop-color="#2e7d47"/>
+      <stop offset="100%" stop-color="#174527"/>
+    </linearGradient>
+    <filter id="jShadow" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1e2820" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#f5f5f2"/>
+  <ellipse cx="200" cy="264" rx="44" ry="10" fill="#000" opacity="0.12"/>
+  <g filter="url(#jShadow)">
+    <!-- Bottle silhouette -->
+    <path d="M180 44 L220 44 L222 72 C226 88 242 104 242 126 L242 246 C242 256 234 262 222 262 L178 262 C166 262 158 256 158 246 L158 126 C158 104 174 88 178 72 Z" fill="#e9ece9" stroke="#d0d6d0" stroke-width="1.5"/>
+    <!-- Juice fill -->
+    <path d="M179 84 C174 96 162 110 162 128 L162 244 C162 252 169 257 179 257 L221 257 C231 257 238 252 238 244 L238 128 C238 110 226 96 221 84 Z" fill="url(#juiceGrad)"/>
+    <!-- Top foam/meniscus -->
+    <ellipse cx="200" cy="84" rx="21" ry="4" fill="#ffe270"/>
+    <!-- Glass highlight -->
+    <path d="M167 125 L167 244 C167 249 172 252 178 252 L182 252 L182 118 C176 119 167 121 167 125 Z" fill="#fff" opacity="0.34"/>
+    <path d="M158 126 L242 126 L242 246 C242 256 234 262 222 262 L178 262 C166 262 158 256 158 246 Z" fill="url(#glassShine)"/>
+    <!-- Cap -->
+    <rect x="177" y="34" width="46" height="14" rx="3" fill="url(#capGreen)"/>
+    <rect x="175" y="45" width="50" height="4" rx="1.5" fill="#163f24"/>
+  </g>
+</svg>
