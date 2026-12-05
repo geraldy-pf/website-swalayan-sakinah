@@ -20,15 +20,36 @@ class HomePageTest extends TestCase
         $response->assertSee('Hemat Lebih, Senyum Lebih.');
         $response->assertSee('Mampir ke Sakinah, Yuk!');
 
-        $html = $response->getContent();
-        preg_match_all('/images\/([a-zA-Z0-9._-]+)/', $html, $matches);
+        $this->assertAllReferencedImagesExist($response->getContent());
+        $this->assertFileExists(public_path('css/sakinah.css'));
+        $this->assertFileExists(public_path('js/sakinah.js'));
+    }
 
+    public function test_products_page_renders_catalog_custom_dropdowns_and_mobile_filter_popup(): void
+    {
+        $response = $this->get('/produk');
+
+        $response->assertStatus(200);
+        $response->assertSee('class="site-header"', false);
+        $response->assertSee('class="site-main"', false);
+        $response->assertSee('class="site-footer"', false);
+        $response->assertSee('KATALOG BELANJA');
+        $response->assertSee('Filter Produk');
+        $response->assertSee('data-custom-select', false);
+        $response->assertSee('id="openMobileFilterBtn"', false);
+        $response->assertSee('id="catalogFilterSidebar"', false);
+        $response->assertSee('Stroberi Segar');
+
+        $this->assertAllReferencedImagesExist($response->getContent());
+    }
+
+    private function assertAllReferencedImagesExist(string $html): void
+    {
+        preg_match_all('#images/([a-zA-Z0-9._-]+)#', $html, $matches);
         $this->assertNotEmpty($matches[1]);
+
         foreach (array_unique($matches[1]) as $imageFile) {
             $this->assertFileExists(public_path('images/' . $imageFile));
         }
-
-        $this->assertFileExists(public_path('css/sakinah.css'));
-        $this->assertFileExists(public_path('js/sakinah.js'));
     }
 }

@@ -33,88 +33,458 @@
     });
 
     // -------------------------------------------------------------------------
-    // Product Filtering & Search
+    // Custom Select Dropdowns
     // -------------------------------------------------------------------------
-    const filterButtons = document.querySelectorAll('.filter-pill[data-filter]');
-    const productCards = document.querySelectorAll('.product-card');
-    const productEmptyState = document.getElementById('productEmptyState');
-    const resetFilterBtn = document.getElementById('resetFilterBtn');
-    const searchInput = document.getElementById('globalSearchInput');
+    const customSelects = Array.from(document.querySelectorAll('[data-custom-select]'));
 
-    let activeFilter = 'semua';
-    let searchQuery = '';
+    function closeAllCustomSelects(exceptEl) {
+        customSelects.forEach((selectEl) => {
+            if (selectEl === exceptEl) return;
+            const trigger = selectEl.querySelector('[data-custom-select-trigger]');
+            const menu = selectEl.querySelector('[data-custom-select-menu]');
+            selectEl.classList.remove('is-open');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            if (menu) menu.hidden = true;
+        });
+    }
 
-    function applyProductFilters() {
-        let visibleCount = 0;
+    function setCustomSelectValue(selectId, nextValue, emitChange) {
+        const selectEl = document.querySelector(`[data-select-id="${selectId}"]`);
+        if (!selectEl) return;
 
-        productCards.forEach((card) => {
-            const category = card.getAttribute('data-category') || '';
-            const isPromo = card.getAttribute('data-promo') === 'true';
-            const searchable = card.getAttribute('data-name') || '';
+        const input = selectEl.querySelector('[data-custom-select-input]');
+        const labelEl = selectEl.querySelector('[data-custom-select-label]');
+        const options = Array.from(selectEl.querySelectorAll('.custom-select__option'));
+        const target = options.find((opt) => opt.getAttribute('data-value') === nextValue) || options[0];
 
-            const matchesCategory =
-                activeFilter === 'semua' ||
-                (activeFilter === 'promo' ? isPromo : category === activeFilter);
+        if (!target) return;
 
-            const matchesSearch =
-                searchQuery.trim() === '' ||
-                searchable.includes(searchQuery.trim().toLowerCase());
+        const val = target.getAttribute('data-value') || '';
+        const text = target.getAttribute('data-label') || target.textContent.trim();
 
-            const show = matchesCategory && matchesSearch;
-            card.hidden = !show;
-            if (show) visibleCount++;
+        selectEl.setAttribute('data-value', val);
+        if (input) input.value = val;
+        if (labelEl) labelEl.textContent = text;
+
+        options.forEach((opt) => {
+            const selected = opt === target;
+            opt.classList.toggle('is-selected', selected);
+            opt.setAttribute('aria-selected', String(selected));
         });
 
-        if (productEmptyState) {
-            productEmptyState.hidden = visibleCount > 0;
+        if (emitChange) {
+            selectEl.dispatchEvent(new CustomEvent('custom-select:change', {
+                bubbles: true,
+                detail: { id: selectId, value: val, label: text },
+            }));
         }
     }
 
-    function setActiveFilter(filterValue) {
-        activeFilter = filterValue;
-        filterButtons.forEach((btn) => {
-            const isMatch = btn.getAttribute('data-filter') === filterValue;
-            btn.classList.toggle('is-active', isMatch);
-            btn.setAttribute('aria-selected', String(isMatch));
-        });
-        applyProductFilters();
-    }
+    customSelects.forEach((selectEl) => {
+        const selectId = selectEl.getAttribute('data-select-id') || '';
+        const trigger = selectEl.querySelector('[data-custom-select-trigger]');
+        const menu = selectEl.querySelector('[data-custom-select-menu]');
+        const options = Array.from(selectEl.querySelectorAll('.custom-select__option'));
 
-    filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            setActiveFilter(btn.getAttribute('data-filter') || 'semua');
-        });
-    });
+        if (!trigger || !menu) return;
 
-    document.querySelectorAll('[data-jump-filter]').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-            const targetFilter = trigger.getAttribute('data-jump-filter') || 'semua';
-            setActiveFilter(targetFilter);
-        });
-    });
-
-    if (searchInput) {
-        searchInput.addEventListener('input', (event) => {
-            searchQuery = event.target.value || '';
-            applyProductFilters();
-        });
-
-        searchInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                const produkSection = document.getElementById('produk');
-                if (produkSection) {
-                    produkSection.scrollIntoView({ behavior: 'smooth' });
-                }
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = selectEl.classList.contains('is-open');
+            closeAllCustomSelects(isOpen ? null : selectEl);
+            if (!isOpen) {
+                selectEl.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                menu.hidden = false;
             }
         });
+
+        trigger.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                closeAllCustomSelects(selectEl);
+                selectEl.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                menu.hidden = false;
+                const activeOpt = options.find((o) => o.classList.contains('is-selected')) || options[0];
+                if (activeOpt) activeOpt.focus();
+            }
+        });
+
+        options.forEach((opt, idx) => {
+            opt.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const val = opt.getAttribute('data-value') || '';
+                setCustomSelectValue(selectId, val, true);
+                closeAllCustomSelects(null);
+                trigger.focus();
+            });
+
+            opt.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    const next = options[(idx + 1) % options.length];
+                    if (next) next.focus();
+                } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    const prev = options[(idx - 1 + options.length) % options.length];
+                    if (prev) prev.focus();
+                } else if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    const val = opt.getAttribute('data-value') || '';
+                    setCustomSelectValue(selectId, val, true);
+                    closeAllCustomSelects(null);
+                    trigger.focus();
+                } else if (event.key === 'Escape') {
+                    closeAllCustomSelects(null);
+                    trigger.focus();
+                }
+            });
+        });
+    });
+
+    document.addEventListener('click', () => closeAllCustomSelects(null));
+
+    // -------------------------------------------------------------------------
+    // Homepage Product Filtering & Search
+    // -------------------------------------------------------------------------
+    const homeProductGrid = document.getElementById('productGrid');
+    const filterButtons = document.querySelectorAll('.filter-pill[data-filter]');
+    const productEmptyState = document.getElementById('productEmptyState');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const globalSearchInput = document.getElementById('globalSearchInput');
+
+    if (homeProductGrid) {
+        const homeCards = Array.from(homeProductGrid.querySelectorAll('.product-card'));
+        let activeFilter = 'semua';
+        let homeSearchQuery = globalSearchInput ? globalSearchInput.value || '' : '';
+
+        function applyHomeProductFilters() {
+            let visibleCount = 0;
+
+            homeCards.forEach((card) => {
+                const category = card.getAttribute('data-category') || '';
+                const isPromo = card.getAttribute('data-promo') === 'true';
+                const searchable = card.getAttribute('data-name') || '';
+
+                const matchesCategory =
+                    activeFilter === 'semua' ||
+                    (activeFilter === 'promo' ? isPromo : category === activeFilter);
+
+                const matchesSearch =
+                    homeSearchQuery.trim() === '' ||
+                    searchable.includes(homeSearchQuery.trim().toLowerCase());
+
+                const show = matchesCategory && matchesSearch;
+                card.hidden = !show;
+                if (show) visibleCount++;
+            });
+
+            if (productEmptyState) {
+                productEmptyState.hidden = visibleCount > 0;
+            }
+        }
+
+        function setActiveFilter(filterValue) {
+            activeFilter = filterValue;
+            filterButtons.forEach((btn) => {
+                const isMatch = btn.getAttribute('data-filter') === filterValue;
+                btn.classList.toggle('is-active', isMatch);
+                btn.setAttribute('aria-selected', String(isMatch));
+            });
+            applyHomeProductFilters();
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setActiveFilter(btn.getAttribute('data-filter') || 'semua');
+            });
+        });
+
+        document.querySelectorAll('[data-jump-filter]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const targetFilter = trigger.getAttribute('data-jump-filter') || 'semua';
+                setActiveFilter(targetFilter);
+            });
+        });
+
+        if (globalSearchInput) {
+            globalSearchInput.addEventListener('input', (event) => {
+                homeSearchQuery = event.target.value || '';
+                applyHomeProductFilters();
+            });
+        }
+
+        if (resetFilterBtn) {
+            resetFilterBtn.addEventListener('click', () => {
+                homeSearchQuery = '';
+                if (globalSearchInput) globalSearchInput.value = '';
+                setActiveFilter('semua');
+            });
+        }
     }
 
-    if (resetFilterBtn) {
-        resetFilterBtn.addEventListener('click', () => {
-            searchQuery = '';
-            if (searchInput) searchInput.value = '';
-            setActiveFilter('semua');
+    // -------------------------------------------------------------------------
+    // Catalog Page (/produk): Filtering, Sorting, Pagination & Mobile Popup
+    // -------------------------------------------------------------------------
+    const catalogPage = document.getElementById('catalogPage');
+
+    if (catalogPage) {
+        const PER_PAGE = 9;
+        const catalogGrid = document.getElementById('catalogProductGrid');
+        const catalogCards = catalogGrid ? Array.from(catalogGrid.querySelectorAll('.product-card')) : [];
+        const catalogCountEl = document.getElementById('catalogResultCount');
+        const catalogEmptyState = document.getElementById('catalogEmptyState');
+        const catalogPagination = document.getElementById('catalogPagination');
+
+        const catalogSearchForm = document.getElementById('catalogSearchForm');
+        const catalogSearchInput = document.getElementById('catalogSearchInput');
+        const promoCheckbox = document.getElementById('filterPromoOnly');
+
+        const resetButtons = [
+            document.getElementById('catalogResetBtn'),
+            document.getElementById('mobileFilterResetBtn'),
+            document.getElementById('catalogEmptyResetBtn'),
+        ].filter(Boolean);
+
+        // Mobile Filter Popup controls
+        const openFilterBtn = document.getElementById('openMobileFilterBtn');
+        const closeFilterBtn = document.getElementById('closeMobileFilterBtn');
+        const applyFilterBtn = document.getElementById('applyMobileFilterBtn');
+        const filterSidebar = document.getElementById('catalogFilterSidebar');
+        const filterBackdrop = document.getElementById('filterModalBackdrop');
+        const mobileFilterBadge = document.getElementById('mobileFilterBadge');
+
+        const state = {
+            category: catalogPage.getAttribute('data-initial-category') || 'semua',
+            brand: catalogPage.getAttribute('data-initial-brand') || 'semua',
+            promoOnly: catalogPage.getAttribute('data-initial-promo') === 'true',
+            query: catalogPage.getAttribute('data-initial-query') || '',
+            sort: catalogPage.getAttribute('data-initial-sort') || 'pilihan',
+            page: 1,
+        };
+
+        // Keep original order index for "Pilihan Sakinah"
+        catalogCards.forEach((card, index) => {
+            card.setAttribute('data-order', String(index));
+        });
+
+        function setFilterPopup(open) {
+            if (!filterSidebar || !filterBackdrop) return;
+            filterSidebar.classList.toggle('is-open', open);
+            filterBackdrop.classList.toggle('is-open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        function updateMobileFilterBadge() {
+            if (!mobileFilterBadge) return;
+            let activeCount = 0;
+            if (state.category !== 'semua') activeCount++;
+            if (state.brand !== 'semua') activeCount++;
+            if (state.promoOnly) activeCount++;
+
+            mobileFilterBadge.textContent = String(activeCount);
+            mobileFilterBadge.hidden = activeCount === 0;
+        }
+
+        function renderCatalog() {
+            const q = state.query.trim().toLowerCase();
+
+            // 1. Filter
+            const matched = catalogCards.filter((card) => {
+                const cat = card.getAttribute('data-category') || '';
+                const brand = card.getAttribute('data-brand') || '';
+                const isPromo = card.getAttribute('data-promo') === 'true';
+                const searchable = card.getAttribute('data-name') || '';
+
+                const matchCat = state.category === 'semua' || cat === state.category;
+                const matchBrand = state.brand === 'semua' || brand === state.brand;
+                const matchPromo = !state.promoOnly || isPromo;
+                const matchQuery = q === '' || searchable.includes(q);
+
+                return matchCat && matchBrand && matchPromo && matchQuery;
+            });
+
+            // 2. Sort
+            matched.sort((a, b) => {
+                const priceA = Number(a.getAttribute('data-price') || 0);
+                const priceB = Number(b.getAttribute('data-price') || 0);
+                const titleA = a.getAttribute('data-title') || '';
+                const titleB = b.getAttribute('data-title') || '';
+                const discA = Number(a.getAttribute('data-discount') || 0);
+                const discB = Number(b.getAttribute('data-discount') || 0);
+                const orderA = Number(a.getAttribute('data-order') || 0);
+                const orderB = Number(b.getAttribute('data-order') || 0);
+
+                switch (state.sort) {
+                    case 'harga-terendah':
+                        return priceA - priceB;
+                    case 'harga-tertinggi':
+                        return priceB - priceA;
+                    case 'nama-az':
+                        return titleA.localeCompare(titleB, 'id');
+                    case 'promo':
+                        return discB - discA || orderA - orderB;
+                    default:
+                        return orderA - orderB;
+                }
+            });
+
+            // Reorder DOM nodes to reflect sort
+            if (catalogGrid) {
+                matched.forEach((card) => catalogGrid.appendChild(card));
+            }
+
+            // 3. Pagination
+            const totalMatched = matched.length;
+            const totalPages = Math.max(1, Math.ceil(totalMatched / PER_PAGE));
+            if (state.page > totalPages) state.page = totalPages;
+
+            const startIdx = (state.page - 1) * PER_PAGE;
+            const endIdx = startIdx + PER_PAGE;
+            const visibleSet = new Set(matched.slice(startIdx, endIdx));
+
+            catalogCards.forEach((card) => {
+                card.hidden = !visibleSet.has(card);
+            });
+
+            if (catalogCountEl) {
+                catalogCountEl.textContent = String(totalMatched);
+            }
+            if (catalogEmptyState) {
+                catalogEmptyState.hidden = totalMatched > 0;
+            }
+
+            renderPagination(totalPages, totalMatched);
+            updateMobileFilterBadge();
+        }
+
+        function renderPagination(totalPages, totalMatched) {
+            if (!catalogPagination) return;
+            catalogPagination.innerHTML = '';
+
+            if (totalMatched === 0 || totalPages <= 1) {
+                catalogPagination.hidden = true;
+                return;
+            }
+
+            catalogPagination.hidden = false;
+
+            for (let p = 1; p <= totalPages; p++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'page-btn' + (p === state.page ? ' is-active' : '');
+                btn.textContent = String(p);
+                btn.setAttribute('aria-label', `Halaman ${p}`);
+                if (p === state.page) btn.setAttribute('aria-current', 'page');
+
+                btn.addEventListener('click', () => {
+                    state.page = p;
+                    renderCatalog();
+                    const toolbar = document.querySelector('.catalog-toolbar');
+                    if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+
+                catalogPagination.appendChild(btn);
+            }
+        }
+
+        function resetAllCatalogFilters() {
+            state.category = 'semua';
+            state.brand = 'semua';
+            state.promoOnly = false;
+            state.query = '';
+            state.sort = 'pilihan';
+            state.page = 1;
+
+            setCustomSelectValue('filterCategorySelect', 'semua', false);
+            setCustomSelectValue('filterBrandSelect', 'semua', false);
+            setCustomSelectValue('catalogSortSelect', 'pilihan', false);
+            if (promoCheckbox) promoCheckbox.checked = false;
+            if (catalogSearchInput) catalogSearchInput.value = '';
+            if (globalSearchInput) globalSearchInput.value = '';
+
+            renderCatalog();
+        }
+
+        catalogPage.addEventListener('custom-select:change', (event) => {
+            const { id, value } = event.detail || {};
+            if (id === 'filterCategorySelect') {
+                state.category = value;
+                state.page = 1;
+                renderCatalog();
+            } else if (id === 'filterBrandSelect') {
+                state.brand = value;
+                state.page = 1;
+                renderCatalog();
+            } else if (id === 'catalogSortSelect') {
+                state.sort = value;
+                state.page = 1;
+                renderCatalog();
+            }
+        });
+
+        if (promoCheckbox) {
+            promoCheckbox.addEventListener('change', () => {
+                state.promoOnly = promoCheckbox.checked;
+                state.page = 1;
+                renderCatalog();
+            });
+        }
+
+        if (catalogSearchInput) {
+            catalogSearchInput.addEventListener('input', () => {
+                state.query = catalogSearchInput.value || '';
+                if (globalSearchInput) globalSearchInput.value = state.query;
+                state.page = 1;
+                renderCatalog();
+            });
+        }
+
+        if (catalogSearchForm) {
+            catalogSearchForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                state.query = catalogSearchInput ? catalogSearchInput.value || '' : '';
+                state.page = 1;
+                renderCatalog();
+            });
+        }
+
+        if (globalSearchInput) {
+            const headerSearchForm = globalSearchInput.closest('form');
+            if (headerSearchForm) {
+                headerSearchForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    state.query = globalSearchInput.value || '';
+                    if (catalogSearchInput) catalogSearchInput.value = state.query;
+                    state.page = 1;
+                    renderCatalog();
+                });
+            }
+            globalSearchInput.addEventListener('input', () => {
+                state.query = globalSearchInput.value || '';
+                if (catalogSearchInput) catalogSearchInput.value = state.query;
+                state.page = 1;
+                renderCatalog();
+            });
+        }
+
+        resetButtons.forEach((btn) => {
+            btn.addEventListener('click', resetAllCatalogFilters);
+        });
+
+        if (openFilterBtn) openFilterBtn.addEventListener('click', () => setFilterPopup(true));
+        if (closeFilterBtn) closeFilterBtn.addEventListener('click', () => setFilterPopup(false));
+        if (applyFilterBtn) applyFilterBtn.addEventListener('click', () => setFilterPopup(false));
+        if (filterBackdrop) filterBackdrop.addEventListener('click', () => setFilterPopup(false));
+
+        // Initial render
+        renderCatalog();
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                setFilterPopup(false);
+            }
         });
     }
 
@@ -263,11 +633,12 @@
         });
     });
 
-    // Close drawers with Escape
+    // Global Escape handler for drawers & dropdowns
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             setMobileDrawer(false);
             setCartDrawer(false);
+            closeAllCustomSelects(null);
         }
     });
 })();

@@ -29,7 +29,7 @@
                 <p class="info-banner__desc">Kebutuhan sehari-hari, lebih dekat.</p>
             </div>
             <div class="info-banner__action">
-                <a href="#produk" class="btn btn-primary">
+                <a href="{{ route('products.index') }}" class="btn btn-primary">
                     <span>Jelajahi Produk</span>
                     @include('partials.icon', ['name' => 'arrow-up-right', 'size' => 15])
                 </a>

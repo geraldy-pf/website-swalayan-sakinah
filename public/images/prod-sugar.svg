@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="sugarBag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f9faf7"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9eee6"/>
+    </linearGradient>
+    <linearGradient id="sugarBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#236031"/>
+      <stop offset="100%" stop-color="#358547"/>
+    </linearGradient>
+    <filter id="sgShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1b261d" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#f5f5f2"/>
+  <ellipse cx="200" cy="252" rx="68" ry="12" fill="#000" opacity="0.1"/>
+  <g filter="url(#sgShadow)">
+    <path d="M142 56 L258 56 L266 238 C266 246 260 250 250 250 L150 250 C140 250 134 246 134 238 Z" fill="url(#sugarBag)" stroke="#d5dcd2" stroke-width="2"/>
+    <rect x="142" y="56" width="116" height="16" rx="4" fill="#dfe6dc"/>
+    <rect x="137" y="108" width="126" height="58" fill="url(#sugarBand)"/>
+    <circle cx="200" cy="137" r="18" fill="#f2c94c"/>
+    <path d="M193 137 L200 128 L207 137 L200 146 Z" fill="#1d462a"/>
+    <rect x="162" y="182" width="76" height="38" rx="6" fill="#eef2eb" stroke="#d0d8cc" stroke-width="1"/>
+    <g fill="#ffffff" opacity="0.85">
+      <circle cx="176" cy="195" r="2"/><circle cx="188" cy="202" r="2"/><circle cx="200" cy="194" r="2"/><circle cx="214" cy="204" r="2"/><circle cx="222" cy="196" r="2"/><circle cx="184" cy="211" r="2"/><circle cx="206" cy="210" r="2"/>
+    </g>
+  </g>
+</svg>

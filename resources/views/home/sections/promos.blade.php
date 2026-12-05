@@ -10,7 +10,7 @@
                 <p class="promo-header-box__desc">Temukan inspirasi belanja hemat untuk kebutuhan keluarga.</p>
             </div>
             <div class="promo-header-box__action">
-                <a href="#produk" class="btn btn-primary" data-jump-filter="promo">
+                <a href="{{ route('products.index', ['promo' => 1]) }}" class="btn btn-primary">
                     <span>Lihat Semua Promo</span>
                     @include('partials.icon', ['name' => 'arrow-up-right', 'size' => 15])
                 </a>

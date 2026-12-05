@@ -1,9 +1,14 @@
+@php
+    $homeUrl = route('home');
+    $productsUrl = route('products.index');
+@endphp
+
 <footer class="site-footer">
     <div class="container">
         <div class="footer-grid">
             {{-- Brand Column --}}
             <div class="footer-brand">
-                <a href="#top" class="footer-brand__logo">
+                <a href="{{ $homeUrl }}" class="footer-brand__logo">
                     <span class="footer-brand__mark" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m15 11-1 9"/>
@@ -27,12 +32,12 @@
             <div class="footer-col">
                 <h3 class="footer-col__title">Jelajahi Sakinah</h3>
                 <ul class="footer-links">
-                    <li><a href="#top">Beranda</a></li>
-                    <li><a href="#produk">Produk</a></li>
-                    <li><a href="#promo">Promo</a></li>
-                    <li><a href="#tentang">Tentang Kami</a></li>
-                    <li><a href="#kemitraan">Kemitraan</a></li>
-                    <li><a href="#kontak">Kontak</a></li>
+                    <li><a href="{{ $homeUrl }}">Beranda</a></li>
+                    <li><a href="{{ $productsUrl }}">Produk</a></li>
+                    <li><a href="{{ $homeUrl }}#promo">Promo</a></li>
+                    <li><a href="{{ $homeUrl }}#tentang">Tentang Kami</a></li>
+                    <li><a href="{{ $homeUrl }}#kemitraan">Kemitraan</a></li>
+                    <li><a href="{{ $homeUrl }}#kontak">Kontak</a></li>
                 </ul>
             </div>
 
@@ -40,11 +45,11 @@
             <div class="footer-col">
                 <h3 class="footer-col__title">Kategori Belanja</h3>
                 <ul class="footer-links">
-                    <li><a href="#produk" data-jump-filter="sembako">Sembako &amp; Kebutuhan Dapur</a></li>
-                    <li><a href="#produk" data-jump-filter="buah-sayur">Buah &amp; Sayuran</a></li>
-                    <li><a href="#produk" data-jump-filter="frozen-food">Frozen Food</a></li>
-                    <li><a href="#produk" data-jump-filter="susu">Susu &amp; Produk Olahan</a></li>
-                    <li><a href="#kategori">Ibu, Bayi &amp; Anak</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'sembako']) }}">Sembako &amp; Kebutuhan Dapur</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'buah-sayur']) }}">Buah &amp; Sayuran</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'frozen-food']) }}">Frozen Food</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'susu']) }}">Susu &amp; Produk Olahan</a></li>
+                    <li><a href="{{ $homeUrl }}#kategori">Ibu, Bayi &amp; Anak</a></li>
                 </ul>
             </div>
 
@@ -67,7 +72,7 @@
                         <span>Jam buka belum dikonfirmasi</span>
                     </li>
                 </ul>
-                <a href="#kontak" class="btn btn-gold footer-cta">
+                <a href="{{ $homeUrl }}#kontak" class="btn btn-gold footer-cta">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
                     </svg>
@@ -79,7 +84,7 @@
 
         <div class="footer-bottom">
             <p class="footer-bottom__copy">&copy; 2026 Swalayan Sakinah Wagir. Seluruh hak cipta dilindungi.</p>
-            <a href="#top" class="footer-bottom__manage">
+            <a href="{{ $homeUrl }}" class="footer-bottom__manage">
                 <span>Kelola Website</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>

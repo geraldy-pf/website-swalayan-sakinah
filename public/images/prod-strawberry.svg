@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="sbRed" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ff5a5f"/>
+      <stop offset="60%" stop-color="#d62828"/>
+      <stop offset="100%" stop-color="#8b1414"/>
+    </radialGradient>
+    <linearGradient id="sbLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a83b"/>
+      <stop offset="100%" stop-color="#2b6420"/>
+    </linearGradient>
+    <filter id="sbShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1c241d" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#f5f5f2"/>
+  <ellipse cx="200" cy="236" rx="120" ry="16" fill="#000" opacity="0.08"/>
+  <!-- Berry cluster -->
+  <g filter="url(#sbShadow)">
+    <!-- Back berries -->
+    <g transform="translate(132 135) rotate(-18)">
+      <path d="M-24 -10 C-26 -24 26 -24 24 -10 C22 14 10 34 0 36 C-10 34 -22 14 -24 -10 Z" fill="url(#sbRed)"/>
+      <path d="M-14 -16 Q0 -26 14 -16 Q6 -12 0 -18 Q-6 -12 -14 -16 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.85"><circle cx="-9" cy="-2" r="1.4"/><circle cx="2" cy="4" r="1.4"/><circle cx="10" cy="-4" r="1.4"/><circle cx="-4" cy="14" r="1.4"/><circle cx="5" cy="16" r="1.4"/></g>
+    </g>
+    <g transform="translate(262 130) rotate(22)">
+      <path d="M-25 -10 C-27 -25 27 -25 25 -10 C22 15 10 36 0 38 C-10 36 -22 15 -25 -10 Z" fill="url(#sbRed)"/>
+      <path d="M-15 -16 Q0 -27 15 -16 Q6 -12 0 -18 Q-6 -12 -15 -16 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.85"><circle cx="-10" cy="-1" r="1.4"/><circle cx="1" cy="5" r="1.4"/><circle cx="11" cy="-3" r="1.4"/><circle cx="-4" cy="16" r="1.4"/><circle cx="6" cy="17" r="1.4"/></g>
+    </g>
+    <g transform="translate(198 118) rotate(5)">
+      <path d="M-26 -10 C-28 -26 28 -26 26 -10 C23 16 11 38 0 40 C-11 38 -23 16 -26 -10 Z" fill="url(#sbRed)"/>
+      <path d="M-16 -17 Q0 -28 16 -17 Q6 -12 0 -19 Q-6 -12 -16 -17 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.85"><circle cx="-10" cy="0" r="1.5"/><circle cx="0" cy="-6" r="1.5"/><circle cx="11" cy="-2" r="1.5"/><circle cx="-6" cy="14" r="1.5"/><circle cx="6" cy="15" r="1.5"/><circle cx="0" cy="24" r="1.5"/></g>
+    </g>
+    <!-- Front berries -->
+    <g transform="translate(160 184) rotate(-8)">
+      <path d="M-27 -11 C-29 -27 29 -27 27 -11 C24 17 11 40 0 42 C-11 40 -24 17 -27 -11 Z" fill="url(#sbRed)"/>
+      <path d="M-17 -18 Q0 -29 17 -18 Q7 -12 0 -20 Q-7 -12 -17 -18 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.9"><circle cx="-11" cy="-2" r="1.5"/><circle cx="0" cy="3" r="1.5"/><circle cx="11" cy="-3" r="1.5"/><circle cx="-6" cy="16" r="1.5"/><circle cx="6" cy="17" r="1.5"/><circle cx="0" cy="28" r="1.5"/></g>
+    </g>
+    <g transform="translate(232 186) rotate(14)">
+      <path d="M-27 -11 C-29 -27 29 -27 27 -11 C24 17 11 40 0 42 C-11 40 -24 17 -27 -11 Z" fill="url(#sbRed)"/>
+      <path d="M-17 -18 Q0 -29 17 -18 Q7 -12 0 -20 Q-7 -12 -17 -18 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.9"><circle cx="-11" cy="-2" r="1.5"/><circle cx="1" cy="4" r="1.5"/><circle cx="11" cy="-2" r="1.5"/><circle cx="-5" cy="16" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="0" cy="28" r="1.5"/></g>
+    </g>
+    <g transform="translate(106 184) rotate(-28)">
+      <path d="M-20 -8 C-22 -20 22 -20 20 -8 C18 12 8 28 0 30 C-8 28 -18 12 -20 -8 Z" fill="url(#sbRed)"/>
+      <path d="M-12 -13 Q0 -22 12 -13 Q5 -9 0 -15 Q-5 -9 -12 -13 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.85"><circle cx="-7" cy="0" r="1.3"/><circle cx="2" cy="4" r="1.3"/><circle cx="7" cy="-2" r="1.3"/><circle cx="-2" cy="14" r="1.3"/></g>
+    </g>
+    <g transform="translate(292 182) rotate(30)">
+      <path d="M-20 -8 C-22 -20 22 -20 20 -8 C18 12 8 28 0 30 C-8 28 -18 12 -20 -8 Z" fill="url(#sbRed)"/>
+      <path d="M-12 -13 Q0 -22 12 -13 Q5 -9 0 -15 Q-5 -9 -12 -13 Z" fill="url(#sbLeaf)"/>
+      <g fill="#ffd670" opacity="0.85"><circle cx="-7" cy="0" r="1.3"/><circle cx="2" cy="4" r="1.3"/><circle cx="7" cy="-2" r="1.3"/><circle cx="-2" cy="14" r="1.3"/></g>
+    </g>
+  </g>
+</svg>

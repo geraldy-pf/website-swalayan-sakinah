@@ -6,7 +6,7 @@
                 <h2 class="section-title">Belanja Sesuai Kebutuhan</h2>
                 <p class="section-subtitle">Dari kebutuhan dapur hingga perawatan keluarga, semua ada.</p>
             </div>
-            <a href="#produk" class="section-link">
+            <a href="{{ route('products.index') }}" class="section-link">
                 <span>Lihat Semua Produk</span>
                 @include('partials.icon', ['name' => 'arrow-up-right', 'size' => 15])
             </a>
@@ -14,7 +14,7 @@
 
         <div class="category-grid">
             @foreach ($categories as $category)
-                <a href="#produk" class="category-card" data-jump-filter="{{ $category['filter'] }}">
+                <a href="{{ route('products.index', ['kategori' => $category['filter']]) }}" class="category-card">
                     <div class="category-card__media" style="background-color: {{ $category['bg'] }};">
                         <img src="{{ asset($category['image']) }}" alt="{{ $category['title'] }}" loading="lazy">
                     </div>

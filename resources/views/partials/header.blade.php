@@ -1,3 +1,10 @@
+@php
+    $isHome = request()->routeIs('home');
+    $isProducts = request()->routeIs('products.*');
+    $homeUrl = route('home');
+    $productsUrl = route('products.index');
+@endphp
+
 <header class="site-header">
     {{-- Top Announcement Bar --}}
     <div class="topbar">
@@ -18,7 +25,7 @@
                     Wagir, Kab. Malang
                 </span>
                 <span class="topbar__divider" aria-hidden="true">|</span>
-                <a href="#kontak" class="topbar__link">
+                <a href="{{ $homeUrl }}#kontak" class="topbar__link">
                     Info Toko
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </a>
@@ -29,7 +36,7 @@
     {{-- Main Navigation Bar --}}
     <div class="navbar">
         <div class="container navbar__inner">
-            <a href="#top" class="brand" aria-label="Beranda Swalayan Sakinah">
+            <a href="{{ $homeUrl }}" class="brand" aria-label="Beranda Swalayan Sakinah">
                 <span class="brand__mark" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m15 11-1 9"/>
@@ -49,13 +56,13 @@
             </a>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
-                <a href="#top" class="nav-menu__link is-active">Beranda</a>
-                <a href="#produk" class="nav-menu__link">Produk</a>
-                <a href="#kategori" class="nav-menu__link">Kategori</a>
-                <a href="#promo" class="nav-menu__link">Promo</a>
-                <a href="#tentang" class="nav-menu__link">Tentang Kami</a>
-                <a href="#kemitraan" class="nav-menu__link">Kemitraan</a>
-                <a href="#kontak" class="nav-menu__link">Kontak</a>
+                <a href="{{ $homeUrl }}" class="nav-menu__link {{ $isHome ? 'is-active' : '' }}">Beranda</a>
+                <a href="{{ $productsUrl }}" class="nav-menu__link {{ $isProducts ? 'is-active' : '' }}">Produk</a>
+                <a href="{{ $homeUrl }}#kategori" class="nav-menu__link">Kategori</a>
+                <a href="{{ $homeUrl }}#promo" class="nav-menu__link">Promo</a>
+                <a href="{{ $homeUrl }}#tentang" class="nav-menu__link">Tentang Kami</a>
+                <a href="{{ $homeUrl }}#kemitraan" class="nav-menu__link">Kemitraan</a>
+                <a href="{{ $homeUrl }}#kontak" class="nav-menu__link">Kontak</a>
             </nav>
 
             <div class="navbar__actions">
@@ -72,7 +79,7 @@
                     <span class="cart-trigger__badge" id="cartCountBadge" hidden>0</span>
                 </button>
 
-                <a href="#kontak" class="btn btn-primary btn-whatsapp-header">
+                <a href="{{ $homeUrl }}#kontak" class="btn btn-primary btn-whatsapp-header">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
                     </svg>
@@ -94,7 +101,7 @@
     <div class="subbar">
         <div class="container subbar__inner">
             <div class="subbar__links">
-                <a href="#kategori" class="subbar__item subbar__item--primary">
+                <a href="{{ $homeUrl }}#kategori" class="subbar__item subbar__item--primary">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect width="7" height="7" x="3" y="3" rx="1"/>
                         <rect width="7" height="7" x="14" y="3" rx="1"/>
@@ -104,13 +111,13 @@
                     <span>Kategori Belanja</span>
                 </a>
                 <span class="subbar__divider" aria-hidden="true"></span>
-                <a href="#produk" class="subbar__item subbar__item--desktop" data-jump-filter="sembako">Sembako</a>
-                <a href="#produk" class="subbar__item subbar__item--desktop" data-jump-filter="buah-sayur">Buah &amp; Sayur</a>
-                <a href="#produk" class="subbar__item subbar__item--desktop" data-jump-filter="frozen-food">Frozen Food</a>
-                <a href="#produk" class="subbar__item subbar__item--desktop" data-jump-filter="susu">Susu</a>
-                <a href="#kategori" class="subbar__item subbar__item--desktop">Ibu, Bayi &amp; Anak</a>
-                <a href="#kategori" class="subbar__item subbar__item--desktop">Perawatan Diri</a>
-                <a href="#promo" class="subbar__item subbar__item--promo">
+                <a href="{{ route('products.index', ['kategori' => 'sembako']) }}" class="subbar__item subbar__item--desktop">Sembako</a>
+                <a href="{{ route('products.index', ['kategori' => 'buah-sayur']) }}" class="subbar__item subbar__item--desktop">Buah &amp; Sayur</a>
+                <a href="{{ route('products.index', ['kategori' => 'frozen-food']) }}" class="subbar__item subbar__item--desktop">Frozen Food</a>
+                <a href="{{ route('products.index', ['kategori' => 'susu']) }}" class="subbar__item subbar__item--desktop">Susu</a>
+                <a href="{{ $homeUrl }}#kategori" class="subbar__item subbar__item--desktop">Ibu, Bayi &amp; Anak</a>
+                <a href="{{ route('products.index', ['kategori' => 'perawatan']) }}" class="subbar__item subbar__item--desktop">Perawatan Diri</a>
+                <a href="{{ route('products.index', ['promo' => 1]) }}" class="subbar__item subbar__item--promo">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
                         <path d="m15 9-6 6"/>
@@ -121,15 +128,17 @@
                 </a>
             </div>
 
-            <form class="search-box" role="search" onsubmit="return false;">
+            <form action="{{ $productsUrl }}" method="GET" class="search-box" role="search">
                 <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"/>
                     <path d="m21 21-4.3-4.3"/>
                 </svg>
                 <input
                     type="search"
+                    name="q"
                     id="globalSearchInput"
                     class="search-box__input"
+                    value="{{ request('q', '') }}"
                     placeholder="Cari kebutuhan Anda..."
                     aria-label="Cari kebutuhan Anda"
                     autocomplete="off"
@@ -148,20 +157,20 @@
             </button>
         </div>
         <nav class="mobile-drawer__nav" aria-label="Navigasi mobile">
-            <a href="#top" class="mobile-drawer__link is-active">Beranda</a>
-            <a href="#produk" class="mobile-drawer__link">Produk</a>
-            <a href="#kategori" class="mobile-drawer__link">Kategori Belanja</a>
-            <a href="#promo" class="mobile-drawer__link">Promo Spesial</a>
-            <a href="#tentang" class="mobile-drawer__link">Tentang Kami</a>
-            <a href="#kemitraan" class="mobile-drawer__link">Kemitraan UMKM</a>
-            <a href="#kontak" class="mobile-drawer__link">Lokasi &amp; Kontak</a>
+            <a href="{{ $homeUrl }}" class="mobile-drawer__link {{ $isHome ? 'is-active' : '' }}">Beranda</a>
+            <a href="{{ $productsUrl }}" class="mobile-drawer__link {{ $isProducts ? 'is-active' : '' }}">Produk</a>
+            <a href="{{ $homeUrl }}#kategori" class="mobile-drawer__link">Kategori Belanja</a>
+            <a href="{{ $homeUrl }}#promo" class="mobile-drawer__link">Promo Spesial</a>
+            <a href="{{ $homeUrl }}#tentang" class="mobile-drawer__link">Tentang Kami</a>
+            <a href="{{ $homeUrl }}#kemitraan" class="mobile-drawer__link">Kemitraan UMKM</a>
+            <a href="{{ $homeUrl }}#kontak" class="mobile-drawer__link">Lokasi &amp; Kontak</a>
         </nav>
         <div class="mobile-drawer__foot">
             <div class="mobile-drawer__loc">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Wagir, Kabupaten Malang</span>
             </div>
-            <a href="#kontak" class="btn btn-primary btn-block mobile-drawer__cta">
+            <a href="{{ $homeUrl }}#kontak" class="btn btn-primary btn-block mobile-drawer__cta">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 <span>Hubungi Toko via WhatsApp</span>
             </a>

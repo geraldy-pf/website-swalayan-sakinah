@@ -20,7 +20,7 @@
             </p>
 
             <div class="hero-actions">
-                <a href="#produk" class="btn btn-primary btn-lg">
+                <a href="{{ route('products.index') }}" class="btn btn-primary btn-lg">
                     @include('partials.icon', ['name' => 'basket', 'size' => 18])
                     <span>Jelajahi Produk</span>
                     @include('partials.icon', ['name' => 'arrow-up-right', 'size' => 16])

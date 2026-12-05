@@ -52,7 +52,7 @@
                 <span>Perkiraan Total</span>
                 <strong id="cartTotalAmount">Rp 0</strong>
             </div>
-            <a href="#kontak" class="btn btn-primary btn-block" id="cartContactBtn">
+            <a href="{{ route('home') }}#kontak" class="btn btn-primary btn-block" id="cartContactBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 <span>Tanyakan Ketersediaan</span>
             </a>
