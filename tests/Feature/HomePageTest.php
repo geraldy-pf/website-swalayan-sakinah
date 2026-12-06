@@ -19,6 +19,10 @@ class HomePageTest extends TestCase
         $response->assertSee('Temukan Kebutuhan Anda');
         $response->assertSee('Hemat Lebih, Senyum Lebih.');
         $response->assertSee('Mampir ke Sakinah, Yuk!');
+        $response->assertSee('id="cartOrderWaBtn"', false);
+        $response->assertSee('id="buyerNameInput"', false);
+        $response->assertSee('id="buyerAddressInput"', false);
+        $response->assertSee('id="buyerMapsInput"', false);
 
         $this->assertAllReferencedImagesExist($response->getContent());
         $this->assertFileExists(public_path('css/sakinah.css'));

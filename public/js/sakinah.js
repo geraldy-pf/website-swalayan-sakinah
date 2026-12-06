@@ -2,6 +2,35 @@
     'use strict';
 
     // -------------------------------------------------------------------------
+    // Topbar Announcement Marquee (Animasi Looping Kiri Saat Teks Tidak Muat)
+    // -------------------------------------------------------------------------
+    const topbarMarquee = document.getElementById('topbarMarquee');
+    const topbarText = document.getElementById('topbarText');
+
+    function updateTopbarMarquee() {
+        if (!topbarMarquee || !topbarText) return;
+
+        // Reset sementara agar pengukuran scrollWidth akurat
+        topbarMarquee.classList.remove('is-overflowing');
+        const isOverflowing = topbarText.scrollWidth > topbarMarquee.clientWidth + 2;
+        topbarMarquee.classList.toggle('is-overflowing', isOverflowing);
+    }
+
+    if (topbarMarquee && topbarText) {
+        updateTopbarMarquee();
+        window.addEventListener('resize', updateTopbarMarquee);
+
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(updateTopbarMarquee);
+            ro.observe(topbarMarquee);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(updateTopbarMarquee);
+        }
+    }
+
+    // -------------------------------------------------------------------------
     // Mobile Navigation Drawer
     // -------------------------------------------------------------------------
     const mobileToggle = document.getElementById('mobileMenuToggle');
@@ -505,22 +534,119 @@
     }
 
     // -------------------------------------------------------------------------
-    // Interactive Shopping List Drawer
+    // Persistent Shopping Cart (localStorage) & Direct WhatsApp Checkout
     // -------------------------------------------------------------------------
+    const CART_STORAGE_KEY = 'sakinah_cart_v1';
+    const BUYER_STORAGE_KEY = 'sakinah_buyer_v1';
+
     const cartDrawer = document.getElementById('cartDrawer');
     const cartBackdrop = document.getElementById('cartDrawerBackdrop');
     const openCartBtn = document.getElementById('openCartDrawer');
     const closeCartBtn = document.getElementById('closeCartDrawer');
     const cartBadge = document.getElementById('cartCountBadge');
     const cartEmptyState = document.getElementById('cartEmptyState');
+    const cartContentWrap = document.getElementById('cartContentWrap');
     const cartItemsList = document.getElementById('cartItemsList');
     const cartTotalAmount = document.getElementById('cartTotalAmount');
-    const cartContactBtn = document.getElementById('cartContactBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const cartOrderWaBtn = document.getElementById('cartOrderWaBtn');
+
+    const buyerNameInput = document.getElementById('buyerNameInput');
+    const buyerAddressInput = document.getElementById('buyerAddressInput');
+    const buyerMapsInput = document.getElementById('buyerMapsInput');
+    const useCurrentLocationBtn = document.getElementById('useCurrentLocationBtn');
+    const cartFormError = document.getElementById('cartFormError');
 
     const cart = new Map();
 
     function formatRupiah(num) {
         return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function saveCartToStorage() {
+        try {
+            const items = Array.from(cart.values());
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+            // Abaikan jika storage dibatasi
+        }
+    }
+
+    function loadCartFromStorage() {
+        cart.clear();
+        try {
+            const raw = localStorage.getItem(CART_STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return;
+
+            parsed.forEach((item) => {
+                if (!item || !item.id || !item.name) return;
+                const qty = Math.max(1, Number(item.qty || 1));
+                const price = Math.max(0, Number(item.price || 0));
+                cart.set(String(item.id), {
+                    id: String(item.id),
+                    name: String(item.name),
+                    meta: String(item.meta || ''),
+                    price,
+                    qty,
+                });
+            });
+        } catch (err) {
+            // Abaikan data storage yang korup
+        }
+    }
+
+    function saveBuyerToStorage() {
+        try {
+            const buyer = {
+                name: buyerNameInput ? buyerNameInput.value : '',
+                address: buyerAddressInput ? buyerAddressInput.value : '',
+                maps: buyerMapsInput ? buyerMapsInput.value : '',
+            };
+            localStorage.setItem(BUYER_STORAGE_KEY, JSON.stringify(buyer));
+        } catch (err) {
+            // Abaikan jika storage dibatasi
+        }
+    }
+
+    function loadBuyerFromStorage() {
+        try {
+            const raw = localStorage.getItem(BUYER_STORAGE_KEY);
+            if (!raw) return;
+            const buyer = JSON.parse(raw);
+            if (!buyer || typeof buyer !== 'object') return;
+
+            if (buyerNameInput && typeof buyer.name === 'string') {
+                buyerNameInput.value = buyer.name;
+            }
+            if (buyerAddressInput && typeof buyer.address === 'string') {
+                buyerAddressInput.value = buyer.address;
+            }
+            if (buyerMapsInput && typeof buyer.maps === 'string') {
+                buyerMapsInput.value = buyer.maps;
+            }
+        } catch (err) {
+            // Abaikan data storage yang korup
+        }
+    }
+
+    function clearCartFormError() {
+        if (cartFormError) {
+            cartFormError.textContent = '';
+            cartFormError.hidden = true;
+        }
+        if (buyerNameInput) buyerNameInput.classList.remove('is-invalid');
+        if (buyerAddressInput) buyerAddressInput.classList.remove('is-invalid');
     }
 
     function setCartDrawer(open) {
@@ -530,6 +656,7 @@
         cartDrawer.setAttribute('aria-hidden', String(!open));
         cartBackdrop.setAttribute('aria-hidden', String(!open));
         document.body.style.overflow = open ? 'hidden' : '';
+        if (!open) clearCartFormError();
     }
 
     function renderCart() {
@@ -550,20 +677,30 @@
             cartEmptyState.hidden = totalQty > 0;
         }
 
+        if (cartContentWrap) {
+            cartContentWrap.hidden = totalQty === 0;
+        }
+
+        if (cartOrderWaBtn) {
+            cartOrderWaBtn.disabled = totalQty === 0;
+        }
+
         if (cartItemsList) {
             cartItemsList.innerHTML = '';
             cart.forEach((item) => {
+                const subtotal = item.price * item.qty;
                 const li = document.createElement('li');
                 li.className = 'cart-item';
                 li.innerHTML = `
                     <div class="cart-item__info">
-                        <strong>${item.name}</strong>
-                        <span>${formatRupiah(item.price)}</span>
+                        <strong>${escapeHtml(item.name)}</strong>
+                        ${item.meta ? `<span class="cart-item__meta">${escapeHtml(item.meta)}</span>` : ''}
+                        <span class="cart-item__price">${formatRupiah(item.price)} &times; ${item.qty} = ${formatRupiah(subtotal)}</span>
                     </div>
                     <div class="cart-item__qty">
-                        <button type="button" class="cart-qty-btn" data-cart-dec="${item.id}" aria-label="Kurangi">-</button>
+                        <button type="button" class="cart-qty-btn" data-cart-dec="${escapeHtml(item.id)}" aria-label="Kurangi">-</button>
                         <span class="cart-item__count">${item.qty}</span>
-                        <button type="button" class="cart-qty-btn" data-cart-inc="${item.id}" aria-label="Tambah">+</button>
+                        <button type="button" class="cart-qty-btn" data-cart-inc="${escapeHtml(item.id)}" aria-label="Tambah">+</button>
                     </div>
                 `;
                 cartItemsList.appendChild(li);
@@ -575,46 +712,195 @@
         }
     }
 
+    function buildWhatsAppMessage(buyer) {
+        const lines = [];
+        lines.push("Assalamu'alaikum Swalayan Sakinah Wagir, saya mau pesan:");
+        lines.push('');
+        lines.push('*Daftar Belanja:*');
+
+        let idx = 1;
+        let totalPrice = 0;
+
+        cart.forEach((item) => {
+            const subtotal = item.price * item.qty;
+            totalPrice += subtotal;
+            const metaText = item.meta ? ` (${item.meta})` : '';
+            lines.push(`${idx}. ${item.name}${metaText} x${item.qty} = ${formatRupiah(subtotal)}`);
+            idx++;
+        });
+
+        lines.push('');
+        lines.push(`*Total Belanja:* ${formatRupiah(totalPrice)}`);
+        lines.push('');
+        lines.push('*Data Pemesan:*');
+        lines.push(`• Nama: ${buyer.name}`);
+        lines.push(`• Alamat: ${buyer.address}`);
+        if (buyer.maps) {
+            lines.push(`• Lokasi Maps: ${buyer.maps}`);
+        }
+        lines.push('');
+        lines.push('Mohon konfirmasi ketersediaan & total akhirnya. Terima kasih.');
+
+        return lines.join('\n');
+    }
+
     document.querySelectorAll('[data-add-cart]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-id');
             const name = btn.getAttribute('data-name') || 'Produk';
             const price = Number(btn.getAttribute('data-price') || 0);
+            const meta = btn.getAttribute('data-meta') || '';
 
             if (!id) return;
             const existing = cart.get(id);
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.set(id, { id, name, price, qty: 1 });
+                cart.set(id, { id: String(id), name, meta, price, qty: 1 });
             }
 
+            saveCartToStorage();
             renderCart();
-            showToast(`${name} ditambahkan ke daftar belanja.`);
+            showToast(`${name} dimasukkan ke keranjang.`);
         });
     });
 
     if (cartItemsList) {
         cartItemsList.addEventListener('click', (event) => {
-            const decId = event.target.getAttribute('data-cart-dec');
-            const incId = event.target.getAttribute('data-cart-inc');
+            const decBtn = event.target.closest('[data-cart-dec]');
+            const incBtn = event.target.closest('[data-cart-inc]');
+            const decId = decBtn ? decBtn.getAttribute('data-cart-dec') : null;
+            const incId = incBtn ? incBtn.getAttribute('data-cart-inc') : null;
 
             if (decId && cart.has(decId)) {
                 const item = cart.get(decId);
                 item.qty -= 1;
                 if (item.qty <= 0) cart.delete(decId);
+                saveCartToStorage();
                 renderCart();
             } else if (incId && cart.has(incId)) {
                 cart.get(incId).qty += 1;
+                saveCartToStorage();
                 renderCart();
             }
+        });
+    }
+
+    if (clearCartBtn) {
+        clearCartBtn.addEventListener('click', () => {
+            cart.clear();
+            saveCartToStorage();
+            renderCart();
+            clearCartFormError();
+            showToast('Keranjang belanja dikosongkan.');
+        });
+    }
+
+    [buyerNameInput, buyerAddressInput, buyerMapsInput].forEach((inputEl) => {
+        if (!inputEl) return;
+        inputEl.addEventListener('input', () => {
+            saveBuyerToStorage();
+            clearCartFormError();
+        });
+    });
+
+    if (useCurrentLocationBtn) {
+        useCurrentLocationBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                showToast('Browser Anda tidak mendukung akses lokasi GPS.');
+                return;
+            }
+
+            const originalHtml = useCurrentLocationBtn.innerHTML;
+            useCurrentLocationBtn.disabled = true;
+            useCurrentLocationBtn.textContent = 'Mencari...';
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lng = position.coords.longitude.toFixed(6);
+                    if (buyerMapsInput) {
+                        buyerMapsInput.value = `https://maps.google.com/?q=${lat},${lng}`;
+                        saveBuyerToStorage();
+                    }
+                    useCurrentLocationBtn.disabled = false;
+                    useCurrentLocationBtn.innerHTML = originalHtml;
+                    showToast('Lokasi Google Maps berhasil diisi.');
+                },
+                () => {
+                    useCurrentLocationBtn.disabled = false;
+                    useCurrentLocationBtn.innerHTML = originalHtml;
+                    showToast('Gagal mengambil GPS. Silakan tempel link Google Maps secara manual.');
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        });
+    }
+
+    if (cartOrderWaBtn) {
+        cartOrderWaBtn.addEventListener('click', () => {
+            if (cart.size === 0) {
+                showToast('Keranjang masih kosong, pilih produk terlebih dahulu.');
+                return;
+            }
+
+            clearCartFormError();
+
+            const name = buyerNameInput ? buyerNameInput.value.trim() : '';
+            const address = buyerAddressInput ? buyerAddressInput.value.trim() : '';
+            const maps = buyerMapsInput ? buyerMapsInput.value.trim() : '';
+
+            if (!name || !address) {
+                if (!name && buyerNameInput) buyerNameInput.classList.add('is-invalid');
+                if (!address && buyerAddressInput) buyerAddressInput.classList.add('is-invalid');
+                if (cartFormError) {
+                    cartFormError.textContent = 'Mohon isi Nama Lengkap dan Alamat Lengkap terlebih dahulu.';
+                    cartFormError.hidden = false;
+                }
+                if (!name && buyerNameInput) {
+                    buyerNameInput.focus();
+                } else if (buyerAddressInput) {
+                    buyerAddressInput.focus();
+                }
+                return;
+            }
+
+            saveBuyerToStorage();
+
+            const rawPhone = cartDrawer ? cartDrawer.getAttribute('data-wa-phone') || '6281234567890' : '6281234567890';
+            const cleanPhone = rawPhone.replace(/[^0-9]/g, '') || '6281234567890';
+            const message = buildWhatsAppMessage({ name, address, maps });
+            const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+            // Reset keranjang belanja setelah pesan diarahkan ke WhatsApp (data pemesan tetap tersimpan)
+            cart.clear();
+            saveCartToStorage();
+            renderCart();
+            setCartDrawer(false);
+            showToast('Pesanan diarahkan ke WhatsApp. Keranjang belanja telah direset.');
         });
     }
 
     if (openCartBtn) openCartBtn.addEventListener('click', () => setCartDrawer(true));
     if (closeCartBtn) closeCartBtn.addEventListener('click', () => setCartDrawer(false));
     if (cartBackdrop) cartBackdrop.addEventListener('click', () => setCartDrawer(false));
-    if (cartContactBtn) cartContactBtn.addEventListener('click', () => setCartDrawer(false));
+
+    // Sinkronkan perubahan keranjang/data pemesan antar tab browser
+    window.addEventListener('storage', (event) => {
+        if (event.key === CART_STORAGE_KEY) {
+            loadCartFromStorage();
+            renderCart();
+        } else if (event.key === BUYER_STORAGE_KEY) {
+            loadBuyerFromStorage();
+        }
+    });
+
+    // Muat keranjang & data pemesan tersimpan saat halaman dibuka
+    loadCartFromStorage();
+    loadBuyerFromStorage();
+    renderCart();
 
     // -------------------------------------------------------------------------
     // Demo Info Notices
