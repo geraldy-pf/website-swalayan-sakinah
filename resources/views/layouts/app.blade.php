@@ -125,6 +125,88 @@
         </div>
     </aside>
 
+    {{-- Custom Modal Popup: Tanya Ketersediaan Produk --}}
+    <div class="sakinah-modal-backdrop" id="productInquiryBackdrop" aria-hidden="true"></div>
+    <div class="sakinah-modal" id="productInquiryModal" role="dialog" aria-modal="true" aria-labelledby="priModalTitle" aria-hidden="true">
+        <div class="sakinah-modal__dialog sakinah-modal__dialog--sm">
+            <div class="sakinah-modal__head">
+                <div>
+                    <span class="section-eyebrow">KONFIRMASI TOKO</span>
+                    <h2 class="sakinah-modal__title" id="priModalTitle">Tanya Ketersediaan Produk</h2>
+                </div>
+                <button type="button" class="icon-btn" id="closeProductInquiryModal" aria-label="Tutup dialog produk">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="pi-summary-card">
+                <strong id="priSummaryTitle">Nama Produk</strong>
+                <div class="pi-summary-card__meta">
+                    <span class="pi-summary-card__pill" id="priSummaryPrice">Rp 0</span>
+                    <span id="priSummaryMeta">SKU</span>
+                </div>
+            </div>
+            <div class="pi-form">
+                <div class="cart-field">
+                    <label class="cart-field__label" for="priBuyerNameInput">Nama Anda <span class="is-required">*</span></label>
+                    <input type="text" id="priBuyerNameInput" class="cart-field__input" placeholder="Contoh: Ibu Siti / Budi">
+                </div>
+                <div class="cart-field">
+                    <label class="cart-field__label" for="priQuestionInput">Catatan / Pertanyaan <span class="cart-field__opt">(Opsional)</span></label>
+                    <textarea id="priQuestionInput" class="cart-field__input cart-field__textarea" rows="3" placeholder="Contoh: Apakah stok produk ini tersedia hari ini?"></textarea>
+                </div>
+                <p class="cart-form-error" id="priFormError" hidden></p>
+                <div class="pi-form__actions">
+                    <button type="button" class="btn btn-outline" id="cancelProductInquiryBtn">Batal</button>
+                    <button type="button" class="btn btn-primary" id="sendProductInquiryWaBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                        <span>Kirim via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Custom Modal Popup: Tanya Informasi Promo --}}
+    <div class="sakinah-modal-backdrop" id="promoInquiryBackdrop" aria-hidden="true"></div>
+    <div class="sakinah-modal" id="promoInquiryModal" role="dialog" aria-modal="true" aria-labelledby="piModalTitle" aria-hidden="true">
+        <div class="sakinah-modal__dialog sakinah-modal__dialog--sm">
+            <div class="sakinah-modal__head">
+                <div>
+                    <span class="section-eyebrow" id="piModalCategory">PROMO SAKINAH</span>
+                    <h2 class="sakinah-modal__title" id="piModalTitle">Tanya Informasi Promo</h2>
+                </div>
+                <button type="button" class="icon-btn" id="closePromoInquiryModal" aria-label="Tutup dialog promo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="pi-summary-card">
+                <strong id="piSummaryTitle">Promo Spesial</strong>
+                <div class="pi-summary-card__meta">
+                    <span class="pi-summary-card__pill" id="piSummaryPill">Hemat</span>
+                    <span id="piSummaryPeriod">Periode promo</span>
+                </div>
+            </div>
+            <div class="pi-form">
+                <div class="cart-field">
+                    <label class="cart-field__label" for="piBuyerNameInput">Nama Anda <span class="is-required">*</span></label>
+                    <input type="text" id="piBuyerNameInput" class="cart-field__input" placeholder="Contoh: Ibu Siti / Budi">
+                </div>
+                <div class="cart-field">
+                    <label class="cart-field__label" for="piQuestionInput">Pertanyaan <span class="cart-field__opt">(Opsional)</span></label>
+                    <textarea id="piQuestionInput" class="cart-field__input cart-field__textarea" rows="3" placeholder="Contoh: Apakah promo ini masih berlaku dan stok barangnya tersedia?"></textarea>
+                </div>
+                <p class="cart-form-error" id="piFormError" hidden></p>
+                <div class="pi-form__actions">
+                    <button type="button" class="btn btn-outline" id="cancelPromoInquiryBtn">Batal</button>
+                    <button type="button" class="btn btn-primary" id="sendPromoInquiryWaBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                        <span>Kirim via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Toast Notifikasi --}}
     <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 

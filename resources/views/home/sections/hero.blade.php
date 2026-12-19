@@ -25,7 +25,7 @@
                     <span>Jelajahi Produk</span>
                     @include('partials.icon', ['name' => 'arrow-up-right', 'size' => 16])
                 </a>
-                <a href="#promo" class="btn btn-outline btn-lg">
+                <a href="{{ route('promos.index') }}" class="btn btn-outline btn-lg">
                     @include('partials.icon', ['name' => 'percent', 'size' => 17])
                     <span>Lihat Promo</span>
                 </a>

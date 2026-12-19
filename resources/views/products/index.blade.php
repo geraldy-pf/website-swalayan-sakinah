@@ -4,13 +4,16 @@
 
 @section('content')
 <section class="catalog-section" id="catalogPage"
+    data-feed-url="{{ route('products.feed') }}"
     data-initial-category="{{ $initialCategory }}"
     data-initial-brand="{{ $initialBrand }}"
     data-initial-promo="{{ $initialPromo ? 'true' : 'false' }}"
     data-initial-query="{{ $initialQuery }}"
     data-initial-sort="{{ $initialSort }}"
+    data-has-more="{{ $hasMore ? 'true' : 'false' }}"
+    data-total="{{ $totalProducts }}"
 >
-    <div class="container">
+    <div class="container container--wide">
         {{-- Breadcrumb --}}
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="{{ route('home') }}" class="breadcrumb__link">Beranda</a>
@@ -118,13 +121,6 @@
                         <button type="button" class="btn btn-primary" id="applyMobileFilterBtn">Terapkan Filter</button>
                     </div>
                 </div>
-
-                <div class="catalog-info-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-                    </svg>
-                    <p>Semua harga adalah data contoh. Tanyakan harga dan ketersediaan terbaru kepada toko.</p>
-                </div>
             </aside>
 
             {{-- Product Results Column --}}
@@ -132,7 +128,7 @@
                 <div class="catalog-toolbar">
                     <div class="catalog-toolbar__top">
                         <p class="catalog-count">
-                            <strong id="catalogResultCount">{{ count($products) }}</strong> produk ditemukan
+                            <strong id="catalogResultCount">{{ $totalProducts }}</strong> produk ditemukan
                         </p>
 
                         <button type="button" class="btn btn-outline mobile-filter-btn" id="openMobileFilterBtn" aria-haspopup="dialog" aria-controls="catalogFilterSidebar">
@@ -165,12 +161,21 @@
                     @endforeach
                 </div>
 
-                <div class="product-empty-state" id="catalogEmptyState" hidden>
+                <div class="product-empty-state" id="catalogEmptyState" @if ($totalProducts > 0) hidden @endif>
                     <p>Tidak ada produk yang cocok dengan filter atau pencarian Anda.</p>
                     <button type="button" class="btn btn-outline" id="catalogEmptyResetBtn">Reset Semua Filter</button>
                 </div>
 
-                <nav class="catalog-pagination" id="catalogPagination" aria-label="Navigasi halaman produk"></nav>
+                {{-- Infinite Scroll Sentinel & Status --}}
+                <div class="catalog-infinite-status" id="catalogLoadMoreSentinel" aria-live="polite">
+                    <div class="catalog-loader" id="catalogLoader" hidden>
+                        <span class="catalog-loader__spinner" aria-hidden="true"></span>
+                        <span>Memuat produk lainnya...</span>
+                    </div>
+                    <p class="catalog-end-text" id="catalogEndText" @if ($hasMore || $totalProducts === 0) hidden @endif>
+                        Semua produk sudah ditampilkan
+                    </p>
+                </div>
             </div>
         </div>
     </div>

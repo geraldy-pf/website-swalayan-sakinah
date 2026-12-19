@@ -34,7 +34,7 @@
                 <ul class="footer-links">
                     <li><a href="{{ $homeUrl }}">Beranda</a></li>
                     <li><a href="{{ $productsUrl }}">Produk</a></li>
-                    <li><a href="{{ $homeUrl }}#promo">Promo</a></li>
+                    <li><a href="{{ route('promos.index') }}">Promo</a></li>
                     <li><a href="{{ $homeUrl }}#tentang">Tentang Kami</a></li>
                     <li><a href="{{ $homeUrl }}#kemitraan">Kemitraan</a></li>
                     <li><a href="{{ $homeUrl }}#kontak">Kontak</a></li>

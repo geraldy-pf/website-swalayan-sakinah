@@ -1,8 +1,10 @@
 @php
     $isHome = request()->routeIs('home');
     $isProducts = request()->routeIs('products.*');
+    $isPromos = request()->routeIs('promos.*');
     $homeUrl = route('home');
     $productsUrl = route('products.index');
+    $promosUrl = route('promos.index');
 @endphp
 
 <header class="site-header">
@@ -64,11 +66,11 @@
             <nav class="nav-menu" aria-label="Navigasi utama">
                 <a href="{{ $homeUrl }}" class="nav-menu__link {{ $isHome ? 'is-active' : '' }}">Beranda</a>
                 <a href="{{ $productsUrl }}" class="nav-menu__link {{ $isProducts ? 'is-active' : '' }}">Produk</a>
-                <a href="{{ $homeUrl }}#kategori" class="nav-menu__link">Kategori</a>
-                <a href="{{ $homeUrl }}#promo" class="nav-menu__link">Promo</a>
-                <a href="{{ $homeUrl }}#tentang" class="nav-menu__link">Tentang Kami</a>
-                <a href="{{ $homeUrl }}#kemitraan" class="nav-menu__link">Kemitraan</a>
-                <a href="{{ $homeUrl }}#kontak" class="nav-menu__link">Kontak</a>
+                <a href="{{ $homeUrl }}#kategori" class="nav-menu__link" data-nav-section="kategori">Kategori</a>
+                <a href="{{ $promosUrl }}" class="nav-menu__link {{ $isPromos ? 'is-active' : '' }}">Promo</a>
+                <a href="{{ $homeUrl }}#tentang" class="nav-menu__link" data-nav-section="tentang">Tentang Kami</a>
+                <a href="{{ $homeUrl }}#kemitraan" class="nav-menu__link" data-nav-section="kemitraan">Kemitraan</a>
+                <a href="{{ $homeUrl }}#kontak" class="nav-menu__link" data-nav-section="kontak">Kontak</a>
             </nav>
 
             <div class="navbar__actions">
@@ -123,7 +125,7 @@
                 <a href="{{ route('products.index', ['kategori' => 'susu']) }}" class="subbar__item subbar__item--desktop">Susu</a>
                 <a href="{{ $homeUrl }}#kategori" class="subbar__item subbar__item--desktop">Ibu, Bayi &amp; Anak</a>
                 <a href="{{ route('products.index', ['kategori' => 'perawatan']) }}" class="subbar__item subbar__item--desktop">Perawatan Diri</a>
-                <a href="{{ route('products.index', ['promo' => 1]) }}" class="subbar__item subbar__item--promo">
+                <a href="{{ $promosUrl }}" class="subbar__item subbar__item--promo">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
                         <path d="m15 9-6 6"/>
@@ -166,7 +168,7 @@
             <a href="{{ $homeUrl }}" class="mobile-drawer__link {{ $isHome ? 'is-active' : '' }}">Beranda</a>
             <a href="{{ $productsUrl }}" class="mobile-drawer__link {{ $isProducts ? 'is-active' : '' }}">Produk</a>
             <a href="{{ $homeUrl }}#kategori" class="mobile-drawer__link">Kategori Belanja</a>
-            <a href="{{ $homeUrl }}#promo" class="mobile-drawer__link">Promo Spesial</a>
+            <a href="{{ $promosUrl }}" class="mobile-drawer__link {{ $isPromos ? 'is-active' : '' }}">Promo Spesial</a>
             <a href="{{ $homeUrl }}#tentang" class="mobile-drawer__link">Tentang Kami</a>
             <a href="{{ $homeUrl }}#kemitraan" class="mobile-drawer__link">Kemitraan UMKM</a>
             <a href="{{ $homeUrl }}#kontak" class="mobile-drawer__link">Lokasi &amp; Kontak</a>

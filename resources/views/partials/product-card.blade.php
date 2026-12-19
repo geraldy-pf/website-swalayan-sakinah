@@ -3,8 +3,10 @@
         ($product['name'] ?? '') . ' ' .
         ($product['meta'] ?? '') . ' ' .
         ($product['category_label'] ?? '') . ' ' .
-        ($product['brand'] ?? '')
+        ($product['brand'] ?? '') . ' ' .
+        ($product['sku'] ?? '')
     );
+    $productUrl = route('products.show', $product['slug']);
 @endphp
 
 <article
@@ -28,7 +30,7 @@
         <button
             type="button"
             class="product-add-btn"
-            aria-label="Tambah {{ $product['name'] }} ke daftar belanja"
+            aria-label="Tambah {{ $product['name'] }} ke keranjang"
             data-add-cart
             data-id="{{ $product['id'] }}"
             data-name="{{ $product['name'] }}"
@@ -45,7 +47,11 @@
 
     <div class="product-card__body">
         <span class="product-card__meta">{{ $product['meta'] }}</span>
-        <h3 class="product-card__title">{{ $product['name'] }}</h3>
+        <h3 class="product-card__title">
+            <a href="{{ $productUrl }}" class="product-card__stretched-link">
+                {{ $product['name'] }}
+            </a>
+        </h3>
 
         <div class="product-card__price-row">
             <strong class="product-card__price">Rp {{ number_format($product['price'], 0, ',', '.') }}</strong>
@@ -53,16 +59,5 @@
                 <span class="product-card__old-price">Rp {{ number_format($product['original_price'], 0, ',', '.') }}</span>
             @endif
         </div>
-
-        <p class="product-card__caption">Harga contoh demonstrasi</p>
-
-        <a
-            href="{{ route('home') }}#kontak"
-            class="product-card__detail-link"
-            data-product-detail="{{ $product['name'] }}"
-        >
-            <span>Lihat Detail</span>
-            @include('partials.icon', ['name' => 'arrow-right', 'size' => 14])
-        </a>
     </div>
 </article>
